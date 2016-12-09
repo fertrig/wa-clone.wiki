@@ -1,1 +1,1 @@
-Welcome to the wa-clone wiki!
+[[User Scenarios|user-scenarios]]
