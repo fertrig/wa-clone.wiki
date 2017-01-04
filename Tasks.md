@@ -356,10 +356,10 @@ Create an api route that will create a user in Redis.
 `$ npm install body-parser --save`
 
 - User requirements
--- A user has a handle and name.
--- Validation rules:
---- handle must be unique,
---- handle cannot be more than 16 characters
+  - A user has a handle and name.
+  - Validation rules:
+    - handle must be unique,
+    - handle cannot be more than 16 characters
 
 
 ####Universal Javascript
