@@ -1,7 +1,7 @@
-API Server
+# API Server
 Solution branch: sln/00-api-server-v2
 
-Initial Setup
+**Initial Setup**
 [] Make sure you are running the LTS version of Node.js (as of November 2016 the LTS version was v6.9.1)
 
 [] checkout dev branch from master
@@ -13,7 +13,7 @@ $ npm init
 [] Add /node_modules and /dist to .gitignore
 
 
-Install babel
+**Install babel**
 Babel transpiles Javascript ES5 to ES6. Node v6 has 99% support for ES6, except for ES6 modules. We will use Babel to only transpile our ES6 modules (i.e. import and export statements).
 http://babeljs.io/docs/plugins/transform-es2015-modules-commonjs/
 
@@ -29,7 +29,7 @@ $ npm install babel-plugin-transform-es2015-modules-commonjs --save
 }
 
 
-Let's test the babel setup
+**Let's test the babel setup**
 [] Create src/test-babel.js with code:
 
 import path from 'path';
