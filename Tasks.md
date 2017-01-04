@@ -238,7 +238,7 @@ Solution branch: sln/01-web-server-v2
 - Organize js files into spa, core and api directories.
 
 - Update run scripts and rename “build” to “build-api”  
-    `"build-api": "rm -R dist/api && babel src/api -d dist/api",`
+    `"build-api": "rm -R dist/api && babel src/api -d dist/api",`  
     `"postinstall": "npm run build-api"`
 
 - Build api js files using  
@@ -251,7 +251,7 @@ Solution branch: sln/01-web-server-v2
 
 ####React and React-DOM
 - Install react and react-dom. Since we are going to build spa locally, install them into devDependencies:  
-    `$ npm install react --save-dev`
+    `$ npm install react --save-dev`  
     `$ npm install react-dom --save-dev`
 
 
@@ -262,8 +262,8 @@ Browsers don’t support ES6 yet. Therefore, we need to transpile all of our spa
     es2015 preset is for syntax transformation.  
     react preset is for react and jsx.  
     polyfill is to allow es2016+ like Set, Maps, Promises  
-    `$ npm install babel-preset-es2015 --save-dev`
-    `$ npm install babel-preset-react --save-dev`
+    `$ npm install babel-preset-es2015 --save-dev`  
+    `$ npm install babel-preset-react --save-dev`  
     `$ npm install babel-polyfill --save-dev`
 
 
@@ -298,7 +298,7 @@ ReactDOM.render(<h1>Hello React Class</h1>, document.getElementById('root'));
 `(see sln branch)`
 
 - Add npm scripts:  
-    `"build-spa": "rm -R dist/spa && gulp build-spa",`
+    `"build-spa": "rm -R dist/spa && gulp build-spa",`  
     `"spa-server": "gulp spa-server",`
 
 - Test build-spa, it should output app.bundle.js and app.bundle.js.map to dist/spa  
@@ -375,7 +375,7 @@ Some of our code will run on the server and the client. We need a strategy to sh
 - Create a sample mocha test under `core/__tests__/sample.tests.js`
 
 - Install and setup mocha and chai  
-`$ npm install gulp-mocha --save-dev`
+`$ npm install gulp-mocha --save-dev`  
 `$ npm install chai --save-dev`
 
 - Create test-root.js file which will help us with test globals  
