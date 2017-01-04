@@ -402,33 +402,35 @@ Some of our code will run on the server and the client. We need a strategy to sh
 	https://www.getpostman.com/
 
 
-JWT Token
-Create a token that will encode the user’s handle. We’ll use it as a quick way to authenticate requests. The api will sign the user handle using a key, that way only the api can decode it. Note that the token doesn't expire, which is not ideal. For a proper JWT implementation see:
+####JWT Token
+Create a token that will encode the user’s handle. We’ll use it as a quick way to authenticate requests. The api will sign the user handle using a key, that way only the api can decode it. Note that the token doesn't expire, which is not ideal. For a proper JWT implementation see:  
     https://auth0.com/blog/refresh-tokens-what-are-they-and-when-to-use-them/
     https://jwt.io/introduction/
 
-- If the validation succeeds, return the JWT token to the client, which will encode the user's handle. 
-$ npm install jsonwebtoken --save
+- If the validation succeeds, return the JWT token to the client, which will encode the user's handle.  
+`$ npm install jsonwebtoken --save`
 
-Setup Sass
+####Setup Sass
 We would like to require sass files from within our react components. To do so, we need to setup webpack and sass. There is a loader that will bundle our sass files but it needs other dependencies to work.
 
-- Install sass-loader and its peer dependencies
-	$ npm install sass-loader node-sass style-loader css-loader --save
+- Install sass-loader and its peer dependencies  
+	`$ npm install sass-loader node-sass style-loader css-loader --save`
 
-- Configure the loader in webpack.config.js
+- Configure the loader in webpack.config.js  
+```
 loaders: [
     {
         test: /src(\/|\\).*\.scss$/,
         loaders: ["style", "css", "sass"]
     }
 ]
+```
 
-- Normalize styles using normalize.css
+- Normalize styles using normalize.css  
 	https://necolas.github.io/normalize.css/
 
 
-View to submit profile
+####View to submit profile
 - Create React component that will submit profile. Feel free to use the UX provided. The spa will use the route to create users when submitting a profile.
 
 - Manage the request state. A request has several states: default, in-progress, success, hasError. Make sure you render the correct view for each request state.
@@ -442,43 +444,41 @@ View to submit profile
 
  
 
-Add Contact
+#Add Contact
 Solution branch: sln/03-add-contact-v2
 
 
-Stores and folder structure
+####Stores and folder structure
 - Leverage a base store to reduce flux boilerplate code
 
 - Prefer to organize your folders by feature
 
 
-Chats view zero state and Add Contact view
+####Chats view zero state and Add Contact view
 - If the profile is already created, render the Chats view
 
 - If no contacts, render the zero state of the Chats view
 
 
-Modals
+####Modals
 - Create a re-usable Modal component
-
->>>
 
 - Display the Add Contact modal.
 
 - User should be able to close the modal by clicking outside of it (on the modal overlay)
 
 
-Reusable components
+####Reusable components
 - Refactor request state and submit button into a reusable component. This new component will manage the submit button state based on the request state. Can be re-used from add-profile, add-contact, edit-profile, etc. (Solution: see request-submit-button.react.js)
 
 - Create a component that will render a message for every request state (Solution: see request-message.react.js)
 
 
-Make it real-time
+#Make it real-time
 Solution branch: sln/04-real-time
 
 
-Setup socket.io
+####Setup socket.io
 - Initial setup.
 
 - Create namespace for each client.
