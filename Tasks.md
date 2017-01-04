@@ -230,100 +230,101 @@ app.listen(port, () => {
     `$ heroku addons:create rediscloud:30`
 - Deploy to heroku and test redis route
 
-Web Server
+#Web Server
 Solution branch: sln/01-web-server-v2
 
 
-Organize directories
+####Organize directories
 - Organize js files into spa, core and api directories.
 
-- Update run scripts and rename “build” to “build-api”
-    "build-api": "rm -R dist/api && babel src/api -d dist/api",
-    "postinstall": "npm run build-api"
+- Update run scripts and rename “build” to “build-api”  
+    `"build-api": "rm -R dist/api && babel src/api -d dist/api",`
+    `"postinstall": "npm run build-api"`
 
-- Build api js files using 
-$ npm run build-api
+- Build api js files using  
+`$ npm run build-api`
 
 - Update Procfile
 
 - Release to Heroku, test that the api-server works as expected
 
 
-React and React-DOM
-- Install react and react-dom. Since we are going to build spa locally, install them into devDependencies:
-    $ npm install react --save-dev
-    $ npm install react-dom --save-dev
+####React and React-DOM
+- Install react and react-dom. Since we are going to build spa locally, install them into devDependencies:  
+    `$ npm install react --save-dev`
+    `$ npm install react-dom --save-dev`
 
 
-Setup babel for the spa
+####Setup babel for the spa
 Browsers don’t support ES6 yet. Therefore, we need to transpile all of our spa code.
 
-- Setup babel presets:
-    es2015 preset is for syntax transformation.
-    react preset is for react and jsx.
-    polyfill is to allow es2016+ like Set, Maps, Promises
-    $ npm install babel-preset-es2015 --save-dev
-    $ npm install babel-preset-react --save-dev
-    $ npm install babel-polyfill --save-dev
+- Setup babel presets:  
+    es2015 preset is for syntax transformation.  
+    react preset is for react and jsx.  
+    polyfill is to allow es2016+ like Set, Maps, Promises  
+    `$ npm install babel-preset-es2015 --save-dev`
+    `$ npm install babel-preset-react --save-dev`
+    `$ npm install babel-polyfill --save-dev`
 
 
-Entry point of our spa
+####Entry point of our spa
 - Create src/spa/app.js, this will be the entry point of our spa.
 
-- Make sure to import babel-polyfill at the top of file.
-	import 'babel-polyfill';
+- Make sure to import babel-polyfill at the top of file.  
+	`import 'babel-polyfill';`
 
-- app.js will import react and react-dom and will render a simple message for now.
-	import React from 'react';
+- app.js will import react and react-dom and will render a simple message for now.  
+```
+import React from 'react';
 import ReactDOM from 'react-dom';
 
 ReactDOM.render(<h1>Hello React Class</h1>, document.getElementById('root'));
+```
+
+####Setup webpack
+- Install webpack, webpack-dev-server and babel-loader as devDependencies  
+	`$ npm install webpack webpack-dev-server babel-loader --save-dev`
+
+- Add webpack.config.js file  
+`(see sln branch)`
+
+- Install gulp to help us run more complex tasks (like webpack dev server and build)  
+	`$ npm install gulp --save-dev`
+
+- Add gulpfile.js  
+`(see sln branch)`
+
+- Add www/index.html  
+`(see sln branch)`
+
+- Add npm scripts:  
+    `"build-spa": "rm -R dist/spa && gulp build-spa",`
+    `"spa-server": "gulp spa-server",`
+
+- Test build-spa, it should output app.bundle.js and app.bundle.js.map to dist/spa  
+	`$ npm run build-spa`
+
+- Test spa-server, it should run the webpack development server which reloads on file changes  
+	`$ npm run spa-server`
 
 
-Setup webpack
-- Install webpack, webpack-dev-server and babel-loader as devDependencies
-	$ npm install webpack webpack-dev-server babel-loader --save-dev
-
-- Add webpack.config.js file 
-(see sln branch)
-
-- Install gulp to help us run more complex tasks (like webpack dev server and build)
-	$ npm install gulp --save-dev
-
-- Add gulpfile.js 
-(see sln branch)
-
-- Add www/index.html 
-(see sln branch)
-
-- Add npm scripts:
-    "build-spa": "rm -R dist/spa && gulp build-spa",
-    "spa-server": "gulp spa-server",
-
-- Test build-spa, it should output app.bundle.js and app.bundle.js.map to dist/spa
-	$ npm run build-spa
-
-- Test spa-server, it should run the webpack development server which reloads on file changes
-	$ npm run spa-server
-
-
-Integrate spa and api using a json route
+####Integrate spa and api using a json route
 - In the api, add /json-test route. It should also increment using Redis and it should return an object using res.json({}).
 
-- The spa will make ajax calls using jquery ajax library
-	$ npm install jquery --save-dev
+- The spa will make ajax calls using jquery ajax library  
+	`$ npm install jquery --save-dev`
 
 - Create a react component that will make an ajax call to the /test-json route and will render result.
 
 - Test json-test route using react component
 
-Setup static site
+####Setup static site
 We need a simple site that will host our index.html and static assets (app.bundle.js, images, etc.). We can use github pages for that.
 
-- Fork my wa-clone-site repo: 
-https://github.com/fertrig/wa-clone-site
+- Fork my wa-clone-site repo:  
+    https://github.com/fertrig/wa-clone-site
 
-- On your fork: click on the Settings tab and scroll down to the GitHub Pages section. Then select the master branch source and click on the Save button.
+- On your fork: click on the Settings tab and scroll down to the GitHub Pages section. Then select the master branch source and click on the Save button.  
     https://pages.github.com/
 
 - Delete the spa/ directory contents
@@ -336,7 +337,7 @@ https://github.com/fertrig/wa-clone-site
 
 - Deploy your api to heroku
 
-- Go to your github site to verify spa is using the api hosted in heroku:
+- Go to your github site to verify spa is using the api hosted in heroku:  
     https://[username].github.io/wa-clone-site/
 
 - Homework: write a gulp task that will automate this process
@@ -344,59 +345,60 @@ https://github.com/fertrig/wa-clone-site
 
  
 
-Setup Profile
+#Setup Profile
 Solution branch: sln/02-setup-profile-v2
 
 
-API route to create user
+####API route to create user
 Create an api route that will create a user in Redis.
-- Route will accept a json object
-$ npm install body-parser --save
+
+- Route will accept a json object  
+`$ npm install body-parser --save`
 
 - User requirements
-- A user has a handle and name.
-- Validation rules:
-- handle must be unique,
-- handle cannot be more than 16 characters
+-- A user has a handle and name.
+-- Validation rules:
+--- handle must be unique,
+--- handle cannot be more than 16 characters
 
 
-Universal Javascript
+####Universal Javascript
 Some of our code will run on the server and the client. We need a strategy to share and build this code. A simple strategy is to identify folders that will have folders that will run on both client and server.
 
 - Validation rules will run on both client and server, place them in the core directory
 
-- Adjust the build-api script to also transpile the core directory
-	"build-api": "rm -R dist/api && rm -R dist/core && babel src/api -d dist/api && babel src/core -d dist/core"
+- Adjust the build-api script to also transpile the core directory  
+	`"build-api": "rm -R dist/api && rm -R dist/core && babel src/api -d dist/api && babel src/core -d dist/core"`
 
 
-Setup tests
-- Create a sample mocha test under core/__tests__/sample.tests.js
+####Setup tests
+- Create a sample mocha test under `core/__tests__/sample.tests.js`
 
-- Install and setup mocha and chai
-$ npm install gulp-mocha --save-dev
-$ npm install chai --save-dev
+- Install and setup mocha and chai  
+`$ npm install gulp-mocha --save-dev`
+`$ npm install chai --save-dev`
 
-- Create test-root.js file which will help us with test globals
-	global.assert = require("chai").assert;
+- Create test-root.js file which will help us with test globals  
+	`global.assert = require("chai").assert;`
 
-- Setup an npm script for mocha that will run test files inside any __tests__ folder
-	"test": "mocha ./test-root.js ./src/**/__tests__/*.tests.js --compilers js:babel-core/register"
+- Setup an npm script for mocha that will run test files inside any __tests__ folder  
+	`"test": "mocha ./test-root.js ./src/**/__tests__/*.tests.js --compilers js:babel-core/register"`
 
 - $ npm test
 
 - Create unit tests for user validation
  
 
-Create User
-- If validation fails, return error to client.
-res.status(400).send(‘some error’);	
+####Create User
+- If validation fails, return error to client.  
+`res.status(400).send(‘some error’);`
 
 - If validation succeeds, save to Redis
 	http://redis.io/commands
 
 - Store the user in an array of users in Redis.
 
-- Test api using postman or curl
+- Test api using postman or curl  
 	https://www.getpostman.com/
 
 
