@@ -148,7 +148,7 @@ http://eslint.org/docs/rules/
 ####Deploy to Heroku
 https://devcenter.heroku.com/articles/getting-started-with-nodejs#introduction
 
-- Install toolbelt.
+- Install Heroku CLI.
 
 - Login and create heroku app:
 ```
