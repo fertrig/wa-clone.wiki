@@ -4,9 +4,6 @@ Solution branch: sln/00-api-server-v2
 #### Initial Setup
 - Make sure you are running the LTS version of Node.js (as of November 2016 the LTS version was v6.9.1)
 
-- Checkout dev branch from master  
-`$ git checkout -b dev`
-
 - Create package.json:  
 `$ npm init`
 
