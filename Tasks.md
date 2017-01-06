@@ -235,7 +235,7 @@ Solution branch: sln/01-web-server-v2
 - Organize js files into spa, core and api directories.
 
 - Update run scripts and rename “build” to “build-api”  
-    `"build-api": "rm -R dist/api && babel src/api -d dist/api",`  
+    `"build-api": "rm -Rf dist/api && babel src/api -d dist/api",`  
     `"postinstall": "npm run build-api"`
 
 - Build api js files using  
