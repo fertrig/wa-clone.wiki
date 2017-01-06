@@ -42,7 +42,7 @@ console.log(result);
 - Setup babel in package.json:  
 ```
 "scripts": {
-"build": "rm -R dist && babel src -d dist"
+"build": "rm -Rf dist && babel src -d dist"
 }
 ```
 
