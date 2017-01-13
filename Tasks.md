@@ -378,7 +378,7 @@ Some of our code will run on the server and the client. We need a strategy to sh
 - Create test-root.js file which will help us with test globals  
 	`global.assert = require("chai").assert;`
 
-- Setup an npm script for mocha that will run test files inside any __tests__ folder  
+- Setup an npm script for mocha that will run test files inside any `__tests__` folder  
 	`"test": "mocha ./test-root.js ./src/**/__tests__/*.tests.js --compilers js:babel-core/register"`
 
 - $ npm test
