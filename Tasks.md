@@ -360,7 +360,7 @@ Create an api route that will create a user in Redis.
 
 
 ####Universal Javascript
-Some of our code will run on the server and the client. We need a strategy to share and build this code. A simple strategy is to identify folders that will have folders that will run on both client and server.
+Some of our code will run on the server and the client. We need a strategy to share and build this code. A simple strategy is to identify folders that will have files that will run on both client and server.
 
 - Validation rules will run on both client and server, place them in the core directory
 
