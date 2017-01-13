@@ -365,7 +365,7 @@ Some of our code will run on the server and the client. We need a strategy to sh
 - Validation rules will run on both client and server, place them in the core directory
 
 - Adjust the build-api script to also transpile the core directory  
-	`"build-api": "rm -R dist/api && rm -R dist/core && babel src/api -d dist/api && babel src/core -d dist/core"`
+	`"build-api": "rm -Rf dist/api && rm -Rf dist/core && babel src/api -d dist/api && babel src/core -d dist/core"`
 
 
 ####Setup tests
