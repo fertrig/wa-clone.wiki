@@ -28,7 +28,7 @@ http://babeljs.io/docs/plugins/transform-es2015-modules-commonjs/
 ```
 
 
-####Let's test the babel setup
+#### Let's test the babel setup
 - Create src/test-babel.js with code:  
 ```
 import path from 'path';
@@ -55,7 +55,7 @@ console.log(result);
         $ node src/test-babel.js 	// should fail
 ```
 
-####Create simple test server
+#### Create simple test server
 - Create simple test server in src/test-server.js  
 ```
 import http from 'http';
@@ -82,7 +82,7 @@ server.listen(port, () => {
 - Test it using your browser.
 
 
-####Setup babel-node
+#### Setup babel-node
 babel-node will compile ES6 code before running it with node. It will help us avoid having to run build all the time. babel-node comes with babel-cli install.
 
 - Add "babel-node" to package.json:  
@@ -96,7 +96,7 @@ babel-node will compile ES6 code before running it with node. It will help us av
 `$ npm run babel-node src/test-server.js`
 
 
-####Setup nodemon
+#### Setup nodemon
 It monitors file changes and automatically reloads your server.  
 
 - Install it locally:  
@@ -115,7 +115,7 @@ It monitors file changes and automatically reloads your server.
 - Make a change to test-server.js and see how it restarts, then hit server with your browser.
 
 
-####Setup ESLint
+#### Setup ESLint
 A code quality tool, checks Javascript syntax.  
 http://eslint.org/docs/rules/
 
@@ -145,8 +145,8 @@ http://eslint.org/docs/rules/
 - git commit changes
 
 
-####Deploy to Heroku
-https://devcenter.heroku.com/articles/getting-started-with-nodejs#introduction
+#### Deploy to Heroku
+https://devcenter.heroku.com/articles/getting-started-with-nodejs# introduction
 
 - Install Heroku CLI.
 
@@ -188,7 +188,7 @@ https://devcenter.heroku.com/articles/getting-started-with-nodejs#introduction
     `$ heroku logs --tail`
 
 
-####Setup express.js
+#### Setup express.js
 Popular web server for node.js
 
 - `$ npm install express --save`
@@ -213,7 +213,7 @@ app.listen(port, () => {
 - Test it with nodemon and your browser
 
 
-####Setup Redis
+#### Setup Redis
 - Install redis  
 	`http://redis.io/download`
 - Make sure your local redis server is running
@@ -227,11 +227,11 @@ app.listen(port, () => {
     `$ heroku addons:create rediscloud:30`
 - Deploy to heroku and test redis route
 
-#Web Server
+# Web Server
 Solution branch: sln/01-web-server-v2
 
 
-####Organize directories
+#### Organize directories
 - Organize js files into spa, core and api directories.
 
 - Update run scripts and rename “build” to “build-api”  
@@ -246,13 +246,13 @@ Solution branch: sln/01-web-server-v2
 - Release to Heroku, test that the api-server works as expected
 
 
-####React and React-DOM
+#### React and React-DOM
 - Install react and react-dom. Since we are going to build spa locally, install them into devDependencies:  
     `$ npm install react --save-dev`  
     `$ npm install react-dom --save-dev`
 
 
-####Setup babel for the spa
+#### Setup babel for the spa
 Browsers don’t support ES6 yet. Therefore, we need to transpile all of our spa code.
 
 - Setup babel presets:  
@@ -264,7 +264,7 @@ Browsers don’t support ES6 yet. Therefore, we need to transpile all of our spa
     `$ npm install babel-polyfill --save-dev`
 
 
-####Entry point of our spa
+#### Entry point of our spa
 - Create src/spa/app.js, this will be the entry point of our spa.
 
 - Make sure to import babel-polyfill at the top of file.  
@@ -278,7 +278,7 @@ import ReactDOM from 'react-dom';
 ReactDOM.render(<h1>Hello React Class</h1>, document.getElementById('root'));
 ```
 
-####Setup webpack
+#### Setup webpack
 - Install webpack, webpack-dev-server and babel-loader as devDependencies  
 	`$ npm install webpack webpack-dev-server babel-loader --save-dev`
 
@@ -305,7 +305,7 @@ ReactDOM.render(<h1>Hello React Class</h1>, document.getElementById('root'));
 	`$ npm run spa-server`
 
 
-####Integrate spa and api using a json route
+#### Integrate spa and api using a json route
 - In the api, add /json-test route. It should also increment using Redis and it should return an object using res.json({}).
 
 - The spa will make ajax calls using jquery ajax library  
@@ -315,7 +315,7 @@ ReactDOM.render(<h1>Hello React Class</h1>, document.getElementById('root'));
 
 - Test json-test route using react component
 
-####Setup static site
+#### Setup static site
 We need a simple site that will host our index.html and static assets (app.bundle.js, images, etc.). We can use github pages for that.
 
 - Fork my wa-clone-site repo:  
@@ -342,11 +342,11 @@ We need a simple site that will host our index.html and static assets (app.bundl
 
  
 
-#Setup Profile
+# Setup Profile
 Solution branch: sln/02-setup-profile-v2
 
 
-####API route to create user
+#### API route to create user
 Create an api route that will create a user in Redis.
 
 - Route will accept a json object  
@@ -359,7 +359,7 @@ Create an api route that will create a user in Redis.
     - handle cannot be more than 16 characters
 
 
-####Universal Javascript
+#### Universal Javascript
 Some of our code will run on the server and the client. We need a strategy to share and build this code. A simple strategy is to identify folders that will have files that will run on both client and server.
 
 - Validation rules will run on both client and server, place them in the core directory
@@ -368,7 +368,7 @@ Some of our code will run on the server and the client. We need a strategy to sh
 	`"build-api": "rm -Rf dist/api && rm -Rf dist/core && babel src/api -d dist/api && babel src/core -d dist/core"`
 
 
-####Setup tests
+#### Setup tests
 - Create a sample mocha test under `core/__tests__/sample.tests.js`
 
 - Install and setup mocha and chai  
@@ -386,7 +386,7 @@ Some of our code will run on the server and the client. We need a strategy to sh
 - Create unit tests for user validation
  
 
-####Create User
+#### Create User
 - If validation fails, return error to client.  
 `res.status(400).send(‘some error’);`
 
@@ -399,7 +399,7 @@ Some of our code will run on the server and the client. We need a strategy to sh
 	https://www.getpostman.com/
 
 
-####JWT Token
+#### JWT Token
 Create a token that will encode the user’s handle. We’ll use it as a quick way to authenticate requests. The api will sign the user handle using a key, that way only the api can decode it. Note that the token doesn't expire, which is not ideal. For a proper JWT implementation see:  
     https://auth0.com/blog/refresh-tokens-what-are-they-and-when-to-use-them/
     https://jwt.io/introduction/
@@ -407,7 +407,7 @@ Create a token that will encode the user’s handle. We’ll use it as a quick w
 - If the validation succeeds, return the JWT token to the client, which will encode the user's handle.  
 `$ npm install jsonwebtoken --save`
 
-####Setup Sass
+#### Setup Sass
 We would like to require sass files from within our react components. To do so, we need to setup webpack and sass. There is a loader that will bundle our sass files but it needs other dependencies to work.
 
 - Install sass-loader and its peer dependencies  
@@ -427,7 +427,7 @@ loaders: [
 	https://necolas.github.io/normalize.css/
 
 
-####View to submit profile
+#### View to submit profile
 - Create React component that will submit profile. Feel free to use the UX provided. The spa will use the route to create users when submitting a profile.
 
 - Manage the request state. A request has several states: default, in-progress, success, hasError. Make sure you render the correct view for each request state.
@@ -441,23 +441,23 @@ loaders: [
 
  
 
-#Add Contact
+# Add Contact
 Solution branch: sln/03-add-contact-v2
 
 
-####Stores and folder structure
+#### Stores and folder structure
 - Leverage a base store to reduce flux boilerplate code
 
 - Prefer to organize your folders by feature
 
 
-####Chats view zero state and Add Contact view
+#### Chats view zero state and Add Contact view
 - If the profile is already created, render the Chats view
 
 - If no contacts, render the zero state of the Chats view
 
 
-####Modals
+#### Modals
 - Create a re-usable Modal component
 
 - Display the Add Contact modal.
@@ -465,17 +465,17 @@ Solution branch: sln/03-add-contact-v2
 - User should be able to close the modal by clicking outside of it (on the modal overlay)
 
 
-####Reusable components
+#### Reusable components
 - Refactor request state and submit button into a reusable component. This new component will manage the submit button state based on the request state. Can be re-used from add-profile, add-contact, edit-profile, etc. (Solution: see request-submit-button.react.js)
 
 - Create a component that will render a message for every request state (Solution: see request-message.react.js)
 
 
-#Make it real-time
+# Make it real-time
 Solution branch: sln/04-real-time
 
 
-####Setup socket.io
+#### Setup socket.io
 - Initial setup.
 
 - Create namespace for each client.
