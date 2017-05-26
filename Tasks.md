@@ -10,7 +10,7 @@ Solution branch: sln/00-api-server-v2
 - Add /node_modules and /dist to .gitignore
 
 
-####Install babel
+#### Install babel
 Babel transpiles Javascript ES5 to ES6. Node v6 has 99% support for ES6, except for ES6 modules. We will use Babel to only transpile our ES6 modules (i.e. import and export statements).  
 http://babeljs.io/docs/plugins/transform-es2015-modules-commonjs/
 
