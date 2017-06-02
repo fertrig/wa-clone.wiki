@@ -295,7 +295,7 @@ ReactDOM.render(<h1>Hello React Class</h1>, document.getElementById('root'));
 `(see sln branch)`
 
 - Add npm scripts:  
-    `"build-spa": "rm -R dist/spa && gulp build-spa",`  
+    `"build-spa": "rm -Rf dist/spa && gulp build-spa",`  
     `"spa-server": "gulp spa-server",`
 
 - Test build-spa, it should output app.bundle.js and app.bundle.js.map to dist/spa  
