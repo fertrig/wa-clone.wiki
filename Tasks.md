@@ -372,7 +372,7 @@ Some of our code will run on the server and the client. We need a strategy to sh
 - Create a sample mocha test under `core/__tests__/sample.tests.js`
 
 - Install and setup mocha and chai  
-`$ npm install gulp-mocha --save-dev`  
+`$ npm install mocha --save-dev`  
 `$ npm install chai --save-dev`
 
 - Create test-root.js file which will help us with test globals  
