@@ -482,3 +482,8 @@ Solution branch: sln/04-real-time
 
 - Clients and server will communicate via facts. Facts will have types. Setup code to support facts.
 
+#### Scrolling to bottom
+- When new messages come in we need to scroll down to the bottom so users can read the new messages.
+
+#### Setup images
+- Configure webpack to process image assets. Use them from within the application.
